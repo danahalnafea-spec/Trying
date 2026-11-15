@@ -1,0 +1,105 @@
+body {
+    font-family: Tahoma, sans-serif;
+    background-color: #fce4ec;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    color: #5c3a42;
+}
+
+/* رأس الصفحة وقائمة التنقل */
+.main-header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f8bbd0;
+    box-shadow: 0 4px 10px rgba(214, 51, 132, 0.05);
+}
+
+.logo-container h1 {
+    color: #d63384;
+    margin: 0;
+    font-size: 22px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* أزرار التنقل بالأقسام عبر الجافاسكريبت */
+.nav-btn {
+    background-color: #fff5f8;
+    border: 1px solid #f8bbd0;
+    color: #555;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: Tahoma, sans-serif;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: #d63384;
+    color: #ffffff;
+    border-color: #d63384;
+}
+
+/* حاوية المحتوى الرئيسي */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.content-box {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);
+    border: 2px solid #f8bbd0;
+    display: none; /* مخفية افتراضياً حتى يتم اختيارها بالـ JS */
+}
+
+.content-box.active-section {
+  display: block; /* تظهر فقط الأقسام النشطة */
+}
+
+.content-box h3 {
+    color: #d63384;
+    margin-top: 0;
+}
+
+/* تنسيق الفيديو الاحترافي */
+video {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    border: 3px solid #f8bbd0;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* تذييل الصفحة */
+.main-footer-section {
+    text-align: center;
+    padding: 20px;
+    background-color: #ffffff;
+    color: #666;
+    border-top: 1px solid #f8bbd0;
+    font-size: 12px;
+    margin-top: 40px;
+}
