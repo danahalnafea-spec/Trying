@@ -8,60 +8,44 @@
 </head>
 <body>
 
-    <!-- القائمة الجانبية الاحترافية (Sidebar Navigation) -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h1>Glowthe</h1>
-            <span>- M A K E U P -</span>
+    <!-- زر القائمة الجانبية (ثلاث خطوط) -->
+    <button class="menu-toggle-btn" onclick="toggleDrawer()">☰ القائمة</button>
+
+    <!-- الخلفية المظلمة عند فتح القائمة -->
+    <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+
+    <!-- القائمة الجانبية المنزلقة (Drawer) -->
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <button class="close-btn" onclick="toggleDrawer()">إغلاق ✕</button>
         </div>
         
-        <ul class="sidebar-menu">
-            <li><button class="nav-btn active" onclick="switchSection('home', this)">الرئيسية</button></li>
-            <li><button class="nav-btn" onclick="switchSection('products', this)">المنتجات العضوية</button></li>
-            <li><button class="nav-btn" onclick="switchSection('routine', this)">روتين البشرة الذكي</button></li>
-            <li><button class="nav-btn" onclick="switchSection('surprise', this)">صندوق المفاجآت</button></li>
-            <li><button class="nav-btn" onclick="switchSection('wheel', this)">عجلة التخفيضات</button></li>
-        </ul>
-
-        <div style="padding: 20px; text-align: center; font-size: 11px; color: #888; border-top: 1px solid #f8bbd0;">
-            فريق العمل: دانه وعايشة وفاطمة ومي
+        <div style="padding: 15px 25px; text-align: right;">
+            <h2 style="color: #d63384; margin: 0; font-size: 20px;">Glowthe</h2>
+            <span style="font-size: 10px; color: #888;">- M A K E U P -</span>
         </div>
+
+        <ul class="drawer-menu">
+            <li><button onclick="selectSection('home')">الرئيسية</button></li>
+            <li><button onclick="selectSection('products')">المنتجات العضوية</button></li>
+            <li><button onclick="selectSection('routine')">روتين البشرة الذكي</button></li>
+            <li><button onclick="selectSection('surprise')">صندوق المفاجآت</button></li>
+            <li><button onclick="selectSection('wheel')">عجلة التخفيضات</button></li>
+        </ul>
     </aside>
 
-    <!-- محتوى الصفحات المتغيرة -->
+    <!-- محتوى الصفحة الرئيسي -->
     <main class="main-content">
 
-        <!-- القسم الأول: الرئيسية (تحتوي على الترحيب وأزرار الأشياء المميزة) -->
+        <!-- القسم الأول: الرئيسية -->
         <section id="home" class="content-box active-section">
-            
-            <!-- لوحة الترحيب الفخمة -->
             <div class="welcome-banner">
                 <h2>أهلاً بكِ في عالم الجمال والنقاء مع Glowthe ✨</h2>
-                <p>منصتكِ الأولى لاكتشاف مستحضرات التجميل العضوية والطبيعية 100%. استمتعي بتجربة تسوق فريدة، وتعرفي على روتين بشرتك، واحصلي على عروض استثنائية.</p>
+                <p>منصتكِ الأولى لاكتشاف مستحضرات التجميل العضوية والطبيعية 100%.</p>
             </div>
 
-            <!-- أزرار و بطاقات الأشياء المميزة السريعة -->
-            <h3 style="color: #d63384; margin-bottom: 10px; font-size: 16px;">الخدمات والأقسام المميزة:</h3>
-            <div class="features-grid">
-                <div class="feature-card" onclick="switchSection('products', document.querySelectorAll('.nav-btn')[1])">
-                    <h4>💄 المنتجات العضوية</h4>
-                    <p>استعرضي أرقى أنواع المكياج الآمن لبشرتك.</p>
-                </div>
-                
-                <div class="feature-card" onclick="switchSection('routine', document.querySelectorAll('.nav-btn')[2])">
-                    <h4>🌸 روتين البشرة</h4>
-                    <p>احصلي على جدول عناية مخصص لكِ بالذكاء الاصطناعي.</p>
-                </div>
-
-                <div class="feature-card" onclick="switchSection('wheel', document.querySelectorAll('.nav-btn')[4])">
-                    <h4>🎡 عجلة التخفيضات</h4>
-                    <p>دوري العجلة واكسري أسعارك الحصرية الآن.</p>
-                </div>
-            </div>
-
-            <!-- الفيديو الترويجي -->
-            <div style="margin-top: 30px; text-align: center;">
-                <p style="font-weight: bold; color: #880e4f; margin-bottom: 8px;">شاهدي فيديو إطلاق مجموعة المكياج الجديدة:</p>
+            <div style="margin-top: 20px;">
+                <p style="font-weight: bold; color: #880e4f;">شاهدي فيديو إطلاق مجموعة المكياج الجديدة:</p>
                 <video controls>
                     <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
                     متصفحك لا يدعم عرض الفيديو.
@@ -72,13 +56,13 @@
         <!-- القسم الثاني: المنتجات -->
         <section id="products" class="content-box">
             <h2>قائمة المنتجات العضوية 💄</h2>
-            <p>هنا سيتم عرض جدول المنتجات والتفاصيل والأسعار بتصميم وردي فخم.</p>
+            <p>هنا سيتم عرض جدول المنتجات والتفاصيل والأسعار.</p>
         </section>
 
         <!-- القسم الثالث: روتين البشرة -->
         <section id="routine" class="content-box">
             <h2>روتين العناية بالبشرة بالذكاء الاصطناعي 🌸</h2>
-            <p>اكتشفي الروتين المخصص لنوع بشرتك وخطوات العناية اليومية.</p>
+            <p>اكتشفي الروتين المخصص لنوع بشرتك.</p>
         </section>
 
         <!-- القسم الرابع: المفاجآت -->
@@ -95,22 +79,25 @@
 
     </main>
 
-    <!-- جافاسكريبت للتحكم بانتقال الأقسام وتفعيل الأزرار الترحيبية -->
+    <!-- كود الجافاسكريبت للتحكم بالقائمة المنسدلة -->
     <script>
-        function switchSection(sectionId, buttonElement) {
+        function toggleDrawer() {
+            const drawer = document.getElementById('sideDrawer');
+            const overlay = document.getElementById('overlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function selectSection(sectionId) {
             // إخفاء كافة الأقسام
             const sections = document.querySelectorAll('.content-box');
             sections.forEach(sec => sec.classList.remove('active-section'));
 
-            // إزالة التفعيل عن الأزرار
-            const buttons = document.querySelectorAll('.nav-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-
-            // إظهار القسم المطلوب وتفعيل زره في القائمة الجانبية
+            // إظهار القسم المطلوب
             document.getElementById(sectionId).classList.add('active-section');
-            if (buttonElement) {
-                buttonElement.classList.add('active');
-            }
+
+            // إغلاق القائمة تلقائياً بعد الاختيار
+            toggleDrawer();
         }
     </script>
 
