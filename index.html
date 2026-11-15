@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowthe - منصة المكياج العضوي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- رأس الصفحة وقائمة التنقل الديناميكية بـ JavaScript -->
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>Glowthe</h1>
+            <span class="subtitle">- M A K E U P -</span>
+        </div>
+        <nav class="nav-menu">
+            <button class="nav-btn active" onclick="switchSection('home', this)">الرئيسية</button>
+            <button class="nav-btn" onclick="switchSection('products', this)">المنتجات</button>
+            <button class="nav-btn" onclick="switchSection('routine', this)">روتين البشرة</button>
+            <button class="nav-btn" onclick="switchSection('surprise', this)">المفاجآت</button>
+            <button class="nav-btn" onclick="switchSection('wheel', this)">عجلة التخفيضات</button>
+        </nav>
+    </header>
+
+    <!-- محتوى الأقسام الخمسة (تتغير بالـ JavaScript بدون تحديث الصفحة) -->
+    <main class="container">
+
+        <!-- القسم الأول: الرئيسية وفيديو التعريف -->
+        <section id="home" class="content-box active-section">
+            <h3>مرحباً بكم في منصة Glowthe للمكياج العضوي ✨</h3>
+            <p>نقدم لكِ أفضل منتجات التجميل المصنوعة من مواد عضوية طبيعية 100% لتتألقي بإشراقة صحية وآمنة.</p>
+            
+            <!-- فيديو توضيحي للبراند (مطلوب في المتطلبات) -->
+            <div style="margin-top: 20px;">
+                <p style="font-weight: bold; color: #880e4f;">شاهدي فيديو إطلاق مجموعة Glowthe الجديدة:</p>
+                <video controls>
+                    <!-- استبدلي رابط الفيديو برابط فيديو حقيقي أو ملف فيديو عندك بالمجلد -->
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    متصفحك لا يدعم عرض الفيديو.
+                </video>
+            </div>
+        </section>
+
+        <!-- القسم الثاني: المنتجات -->
+        <section id="products" class="content-box">
+            <h3>قائمة منتجاتنا العضوية 💄</h3>
+            <p>هنا سيتم عرض جدول المنتجات والتفاصيل والأسعار...</p>
+        </section>
+
+        <!-- القسم الثالث: روتين البشرة -->
+        <section id="routine" class="content-box">
+            <h3>روتين العناية بالبشرة بالذكاء الاصطناعي 🌸</h3>
+            <p>اكتشفي روتينك المخصص بناءً على نوع بشرتك...</p>
+        </section>
+
+        <!-- القسم الرابع: المفاجآت -->
+        <section id="surprise" class="content-box">
+            <h3>صندوق المفاجآت والطلبات 🎁</h3>
+            <p>نموذج الطلب والإعدادات التفاعلية...</p>
+        </section>
+
+        <!-- القسم الخامس: عجلة التخفيضات -->
+        <section id="wheel" class="content-box">
+            <h3>عجلة التخفيضات الكبرى 🎡</h3>
+            <p>هنا مكان عجلة الحظ والتخفيضات التي صممتِها...</p>
+        </section>
+
+    </main>
+
+    <!-- كود الجافاسكريبت للتحكم بانتقال الأقسام بسلاسة -->
+    <script>
+        function switchSection(sectionId, buttonElement) {
+            // 1. إخفاء جميع الأقسام
+            const sections = document.querySelectorAll('.content-box');
+            sections.forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+
+            // 2. إزالة فئة النشط من جميع الأزرار
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 3. إظهار القسم المطلوب فقط وتفعيل زره
+            document.getElementById(sectionId).classList.add('active-section');
+            buttonElement.classList.add('active');
+        }
+    </script>
+
+    <!-- تذييل الصفحة -->
+    <footer class="main-footer-section">
+        <p>جميع الحقوق محفوظة © 2026 - منصة Glowthe للمكياج العضوي</p>
+        <p>إعداد فريق الطالبات: دانه، عايشة، فاطمة، ومي</p>
+    </footer>
+
+</body>
+</html>
