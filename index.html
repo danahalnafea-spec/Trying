@@ -1,105 +1,93 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glowthe - منصة المكياج العضوي</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <!-- زر القائمة الجانبية (ثلاث خطوط) -->
-    <button class="menu-toggle-btn" onclick="toggleDrawer()">☰ القائمة</button>
-
-    <!-- الخلفية المظلمة عند فتح القائمة -->
-    <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
-
-    <!-- القائمة الجانبية المنزلقة (Drawer) -->
-    <aside class="side-drawer" id="sideDrawer">
-        <div class="drawer-header">
-            <button class="close-btn" onclick="toggleDrawer()">إغلاق ✕</button>
+<html>
+    <head>
+        <title>Sign up</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="Homepage.css" rel="stylesheet" type="text/css"/>
+        <link href="Sign-up-and-Log-in.css" rel="stylesheet" type="text/css"/>
+    </head>
+    <body>
+        <div class="Logo">
+            <img src="Photo's, Video's, Audio's/Logo-removebg-preview.png" alt="MediMemories"/>
         </div>
-        
-        <div style="padding: 15px 25px; text-align: right;">
-            <h2 style="color: #d63384; margin: 0; font-size: 20px;">Glowthe</h2>
-            <span style="font-size: 10px; color: #888;">- M A K E U P -</span>
+        <div class="content"> 
+            <form> 
+                
+                <!-- UserName -->
+                
+               <label for="UserName"> &nbsp;&nbsp;  UserName:  <br>&nbsp;&nbsp; </label>
+                
+                <input type="text" id="UserName" name="UserName" required Pattern="[A-Za-z].{2,30}" 
+                placeholder="Username Must Have Atleast 3 Letters" 
+                oninvalid="this.setCustomValidity('Your UserName must have 3 to 30 letters, and be unique')" 
+                oninput="this.setCustomValidity('')" > <br>
+                
+                
+                <!-- Password -->
+                
+                <label for="Password"> &nbsp;&nbsp;  Password: <br> &nbsp;&nbsp;</label>
+                <div class="password-wrapper">
+                <input type='Password' id="Password" name="PasswordHash" required placeholder="Enter A Strong Password" 
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                oninvalid="this.setCustomValidity('Your password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a special character, and a number.')"
+                oninput="this.setCustomValidity('')" >
+                <button type="button" id="togglePassword" aria-label="Show password">Show Password</button>
+                </div>
+                <br>
+                
+                <!-- Confirm Password -->
+                
+                <label for="ConfirmPassword"> &nbsp;&nbsp; Confirm Password: <br> &nbsp;&nbsp;</label>
+                <div class="password-wrapper">
+                <input type="password" id="ConfirmPassword" name="ConfirmPassword" required placeholder="Retype Your Password">
+                <button type="button" id="toggleConfirmPassword" aria-label="Show confirm password">Show Password</button>
+                </div>
+                
+                <!-- java script -->
+                
+                <script>
+             const passwordInput = document.getElementById('Password');
+             const confirmPasswordInput = document.getElementById('ConfirmPassword');
+             const toggleButton = document.getElementById('togglePassword');
+             const toggleConfirmButton = document.getElementById('toggleConfirmPassword');
+             function validatePasswordMatch() {
+             if (confirmPasswordInput.value !== passwordInput.value) {
+             confirmPasswordInput.setCustomValidity('Passwords do not match');
+             } else {
+             confirmPasswordInput.setCustomValidity('');
+             }
+             }
+
+             passwordInput.addEventListener('input', validatePasswordMatch);
+             confirmPasswordInput.addEventListener('input', validatePasswordMatch);
+             function setupToggle(button, input) {
+             button.addEventListener('click', function () {
+             const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+             input.setAttribute('type', type);
+             this.textContent = type === 'text' ? 'Hide' : 'Show';
+              });
+              }
+
+              setupToggle(toggleButton, passwordInput);
+              setupToggle(toggleConfirmButton, confirmPasswordInput);
+             </script>
+
+
+                
+                <!-- Email -->
+                
+                <label for="Email"> &nbsp;&nbsp;  Email: <br> &nbsp;&nbsp;</label>
+                <input type='Email' id="Email" name="Email" required placeholder="name@example.com" 
+                oninvalid="Email needs an @ and a dot')"
+                oninput="this.setCustomValidity('')">
+                
+                <input type="submit" value="submit">
+
+            </form> 
+            <div class="Grouping">  
+            <p> <a href="Log in.html"> Already have an Account? </a> </p>
+            </div>
         </div>
-
-        <ul class="drawer-menu">
-            <li><button onclick="selectSection('home')">الرئيسية</button></li>
-            <li><button onclick="selectSection('products')">المنتجات العضوية</button></li>
-            <li><button onclick="selectSection('routine')">روتين البشرة الذكي</button></li>
-            <li><button onclick="selectSection('surprise')">صندوق المفاجآت</button></li>
-            <li><button onclick="selectSection('wheel')">عجلة التخفيضات</button></li>
-        </ul>
-    </aside>
-
-    <!-- محتوى الصفحة الرئيسي -->
-    <main class="main-content">
-
-        <!-- القسم الأول: الرئيسية -->
-        <section id="home" class="content-box active-section">
-            <div class="welcome-banner">
-                <h2>أهلاً بكِ في عالم الجمال والنقاء مع Glowthe ✨</h2>
-                <p>منصتكِ الأولى لاكتشاف مستحضرات التجميل العضوية والطبيعية 100%.</p>
-            </div>
-
-            <div style="margin-top: 20px;">
-                <p style="font-weight: bold; color: #880e4f;">شاهدي فيديو إطلاق مجموعة المكياج الجديدة:</p>
-                <video controls>
-                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                    متصفحك لا يدعم عرض الفيديو.
-                </video>
-            </div>
-        </section>
-
-        <!-- القسم الثاني: المنتجات -->
-        <section id="products" class="content-box">
-            <h2>قائمة المنتجات العضوية 💄</h2>
-            <p>هنا سيتم عرض جدول المنتجات والتفاصيل والأسعار.</p>
-        </section>
-
-        <!-- القسم الثالث: روتين البشرة -->
-        <section id="routine" class="content-box">
-            <h2>روتين العناية بالبشرة بالذكاء الاصطناعي 🌸</h2>
-            <p>اكتشفي الروتين المخصص لنوع بشرتك.</p>
-        </section>
-
-        <!-- القسم الرابع: المفاجآت -->
-        <section id="surprise" class="content-box">
-            <h2>صندوق المفاجآت والطلبات 🎁</h2>
-            <p>نموذج الطلب التفاعلي المتكامل.</p>
-        </section>
-
-        <!-- القسم الخامس: عجلة التخفيضات -->
-        <section id="wheel" class="content-box">
-            <h2>عجلة التخفيضات الكبرى 🎡</h2>
-            <p>عجلة الحظ التفاعلية مع تأثيرات الكونفيتي.</p>
-        </section>
-
-    </main>
-
-    <!-- كود الجافاسكريبت للتحكم بالقائمة المنسدلة -->
-    <script>
-        function toggleDrawer() {
-            const drawer = document.getElementById('sideDrawer');
-            const overlay = document.getElementById('overlay');
-            drawer.classList.toggle('open');
-            overlay.classList.toggle('active');
-        }
-
-        function selectSection(sectionId) {
-            // إخفاء كافة الأقسام
-            const sections = document.querySelectorAll('.content-box');
-            sections.forEach(sec => sec.classList.remove('active-section'));
-
-            // إظهار القسم المطلوب
-            document.getElementById(sectionId).classList.add('active-section');
-
-            // إغلاق القائمة تلقائياً بعد الاختيار
-            toggleDrawer();
-        }
-    </script>
-
-</body>
+    </body>
 </html>
